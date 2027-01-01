@@ -1,0 +1,21 @@
+ThermalFlux Core v2.9.0 - Third-Party Notices
+=============================================
+
+1. First-Party Native Runtime
+   Component: ThermalFluxPhysics.dll / ThermalFluxPhysics.lib
+   Location : Source/ThirdParty/ThermalFluxPhysics/Libs/Win64/
+   Owner    : ThermalFlux (Copyright (c) 2026 ThermalFlux. All Rights Reserved.)
+   License  : Proprietary binary, subject to EULA.txt.
+   SHA-256 (DLL): 220ac28c78f0f61034cf780a4c399297a2e2e7f0fcb3a053a69ef78ef8ea3579
+   SHA-256 (LIB): 9dbb9149deb69567a5ac14bacd52728bda93eaeea5c737ae19e9d10ff82c153e
+
+2. Reference Datasets (Resampled Numerical Values)
+   - refractiveindex.info-database (CC0-1.0, Mikhail N. Polyanskiy)
+   - USGS Spectral Library v7 splib07a (U.S. Government Public Domain,
+     DOI: 10.5066/F7RR1WDJ)
+   - NOAA PSL NCEP/NCAR Reanalysis Derived & OISST v2
+     (U.S. Government Public Domain)
+   - Urban Hyperspectral Reference Data / ECOSTRESS subset (CC-BY-4.0,
+     Zenodo 10963442, DOI: 10.5281/zenodo.10963442)
+   - LUMA / SLUM Urban Material Spectral Library (MPL-2.0 data values,
+     Zenodo 4263842, DOI: 10.5281/zenodo.4263842)

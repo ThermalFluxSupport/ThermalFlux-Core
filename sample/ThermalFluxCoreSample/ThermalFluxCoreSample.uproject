@@ -1,0 +1,19 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "Samples",
+	"Description": "ThermalFlux Core v2.9.0 Interactive Multi-Band IR Sample Project (Blueprint & C++)",
+	"Modules": [
+		{
+			"Name": "ThermalFluxCoreSample",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ThermalFlux",
+			"Enabled": true
+		}
+	]
+}
