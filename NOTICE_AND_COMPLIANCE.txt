@@ -1,0 +1,34 @@
+ThermalFlux Core v2.9.0 - License Notice and Compliance Information
+===================================================================
+
+1. License
+   ThermalFlux Core v2.9.0 is licensed under the Epic Fab Standard License
+   (or the applicable Epic Fab license tier selected at purchase). Nothing
+   in this notice restricts any right granted to you under that license.
+
+2. First-Party Precompiled Native Runtime and Data Archives
+   This C++20 source code plugin includes a first-party precompiled Win64
+   native runtime and precomputed numerical lookup archives authored by
+   ThermalFlux (zero third-party copyleft/GPL source code linked):
+   - ThermalFluxPhysics.dll (SHA-256: 220ac28c78f0f61034cf780a4c399297a2e2e7f0fcb3a053a69ef78ef8ea3579)
+   - ThermalFluxPhysics.lib (SHA-256: 9dbb9149deb69567a5ac14bacd52728bda93eaeea5c737ae19e9d10ff82c153e)
+   - Precomputed numerical archives: .tflut, .tfclim, .tfmat
+   These components are licensed solely as part of ThermalFlux Core under
+   the Epic Fab license terms and may not be redistributed standalone.
+
+3. Intended Use and Export Compliance Notice
+   ThermalFlux Core is designed for civilian, commercial, industrial
+   inspection, digital twin, education, and academic research workflows.
+   This software may be subject to applicable export-control regulations
+   in your jurisdiction; licensees are responsible for independent
+   classification and compliance.
+
+4. Supported Platform and Edition Scope
+   Supported configuration: Windows 64-bit (Win64), DirectX 12 (SM6),
+   NVIDIA RTX GPUs, Unreal Engine 5.6 through 5.9.
+   Core includes 18 material presets, 5 atmosphere presets (3 precomputed
+   .tflut archives), 16 Blueprint-callable functions, and native Editor
+   localization (en, zh-Hans). Multi-bit linear export (Raw DN PNG/EXR),
+   Movie Render Graph capture, batch automation, 3D thermal fluids,
+   expanded material/atmosphere packs, and custom calibration tools are
+   offered separately.

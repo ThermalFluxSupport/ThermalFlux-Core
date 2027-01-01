@@ -32,7 +32,7 @@
 - [`docs/QUICKSTART_CN.md`](docs/QUICKSTART_CN.md) / [`docs/QUICKSTART_EN.md`](docs/QUICKSTART_EN.md) — 快速上手指南（5 分钟配置）
 - [`docs/USER_GUIDE_CN.md`](docs/USER_GUIDE_CN.md) / [`docs/USER_GUIDE_EN.md`](docs/USER_GUIDE_EN.md) — 完整用户手册（相机设置、昼夜 MWIR/LWIR 对比、L1/L2/L3 材质、蓝图与 C++ 示例、API 一览、故障排查）
 - [`sample/ThermalFluxCoreSample/`](sample/ThermalFluxCoreSample/) — 可编辑 UE 5.9 示例工程（`L_ThermalFluxDemo.umap`、`M_SampleThermalL3`、`PM_SampleAsphalt`、`DA_Sample_LWIR_WhiteHot`、`DA_Sample_MWIR_WhiteHot`、`RT_Sample_MWIR`、`BP_SampleThermalController`）
-- [`EULA.txt`](EULA.txt) — 最终用户许可协议（仅限民用、商业及学术研究用途）
+- [`NOTICE_AND_COMPLIANCE.txt`](NOTICE_AND_COMPLIANCE.txt) — Epic Fab Standard License 许可说明、原生运行库披露与合规信息
 - [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) — 原生运行库说明与参考科学数据集来源
 - [Releases](https://github.com/ThermalFluxSupport/ThermalFlux-Core/releases) — 下载 `ThermalFlux_Core_v2.9.0_SampleProject.zip`
 
@@ -51,4 +51,4 @@
 
 ## 许可说明
 
-ThermalFlux Core 仅限民用、商业及学术研究用途，完整条款请参见 [`EULA.txt`](EULA.txt) 与 [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt)。
+ThermalFlux Core 依据 **Epic Fab Standard License** 授权。适用场景说明、原生运行库披露与出口管制提示详见 [`NOTICE_AND_COMPLIANCE.txt`](NOTICE_AND_COMPLIANCE.txt) 与 [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt)。

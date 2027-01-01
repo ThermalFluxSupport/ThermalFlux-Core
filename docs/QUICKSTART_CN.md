@@ -33,4 +33,4 @@
 
 - 对外公开 16 个蓝图可调用函数。
 - 材质解析优先级：`UMaterialExpressionThermalOutput`（逐像素材质节点）> `UThermalPhysicalMaterial` / 自动映射 > GBuffer 自动兜底分类。
-- 许可条款与版本边界请参见 [`../EULA.txt`](../EULA.txt) 与 [`../THIRD_PARTY_NOTICES.txt`](../THIRD_PARTY_NOTICES.txt)。
+- 许可说明与版本边界请参见 [`../NOTICE_AND_COMPLIANCE.txt`](../NOTICE_AND_COMPLIANCE.txt) 与 [`../THIRD_PARTY_NOTICES.txt`](../THIRD_PARTY_NOTICES.txt)。

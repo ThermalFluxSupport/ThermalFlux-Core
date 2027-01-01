@@ -32,7 +32,7 @@ Official documentation, issue tracker, and editable Unreal Engine 5.9 sample pro
 - [`docs/QUICKSTART_EN.md`](docs/QUICKSTART_EN.md) / [`docs/QUICKSTART_CN.md`](docs/QUICKSTART_CN.md) — 5-minute installation and setup guide
 - [`docs/USER_GUIDE_EN.md`](docs/USER_GUIDE_EN.md) / [`docs/USER_GUIDE_CN.md`](docs/USER_GUIDE_CN.md) — Full user guide (cameras, Day/Night comparison, L1/L2/L3 materials, Blueprint & C++ snippets, API reference, troubleshooting)
 - [`sample/ThermalFluxCoreSample/`](sample/ThermalFluxCoreSample/) — Editable UE 5.9 sample project (`L_ThermalFluxDemo.umap`, `M_SampleThermalL3`, `PM_SampleAsphalt`, `DA_Sample_LWIR_WhiteHot`, `DA_Sample_MWIR_WhiteHot`, `RT_Sample_MWIR`, `BP_SampleThermalController`)
-- [`EULA.txt`](EULA.txt) — End-User License Agreement (civilian, commercial, and academic research use only)
+- [`NOTICE_AND_COMPLIANCE.txt`](NOTICE_AND_COMPLIANCE.txt) — Epic Fab Standard License notice, native runtime disclosure, and export compliance information
 - [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) — Native runtime disclosure & open reference dataset citations
 - [Releases](https://github.com/ThermalFluxSupport/ThermalFlux-Core/releases) — Downloadable `ThermalFlux_Core_v2.9.0_SampleProject.zip`
 
@@ -51,4 +51,4 @@ Found a bug or have a question about setup or material calibration? Please open 
 
 ## License
 
-ThermalFlux Core is licensed for civilian, commercial, and academic research use only. See [`EULA.txt`](EULA.txt) and [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) for full terms.
+ThermalFlux Core is licensed under the **Epic Fab Standard License**. Intended use notes, native runtime disclosures, and export-control information are in [`NOTICE_AND_COMPLIANCE.txt`](NOTICE_AND_COMPLIANCE.txt) and [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt).

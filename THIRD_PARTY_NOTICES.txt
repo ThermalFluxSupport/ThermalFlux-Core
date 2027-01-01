@@ -5,7 +5,7 @@ ThermalFlux Core v2.9.0 - Third-Party Notices
    Component: ThermalFluxPhysics.dll / ThermalFluxPhysics.lib
    Location : Source/ThirdParty/ThermalFluxPhysics/Libs/Win64/
    Owner    : ThermalFlux (Copyright (c) 2026 ThermalFlux. All Rights Reserved.)
-   License  : Proprietary binary, subject to EULA.txt.
+   License  : Licensed with ThermalFlux Core under the Epic Fab Standard License (see NOTICE_AND_COMPLIANCE.txt).
    SHA-256 (DLL): 220ac28c78f0f61034cf780a4c399297a2e2e7f0fcb3a053a69ef78ef8ea3579
    SHA-256 (LIB): 9dbb9149deb69567a5ac14bacd52728bda93eaeea5c737ae19e9d10ff82c153e
 

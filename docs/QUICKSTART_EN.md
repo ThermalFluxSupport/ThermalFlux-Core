@@ -33,4 +33,4 @@ Open `sample/ThermalFluxCoreSample/ThermalFluxCoreSample.uproject` (or download 
 
 - Public Blueprint surface: 16 Blueprint-callable functions.
 - Material priority: `UMaterialExpressionThermalOutput` (per-pixel Material Graph) > `UThermalPhysicalMaterial` / `AutoMapSceneMaterials` > automatic GBuffer classification.
-- Edition scope and licensing terms are detailed in [`../EULA.txt`](../EULA.txt) and [`../THIRD_PARTY_NOTICES.txt`](../THIRD_PARTY_NOTICES.txt).
+- Edition scope and licensing terms are detailed in [`../NOTICE_AND_COMPLIANCE.txt`](../NOTICE_AND_COMPLIANCE.txt) and [`../THIRD_PARTY_NOTICES.txt`](../THIRD_PARTY_NOTICES.txt).
