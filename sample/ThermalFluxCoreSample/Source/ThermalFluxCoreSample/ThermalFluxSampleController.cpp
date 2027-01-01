@@ -350,6 +350,31 @@ void AThermalFluxSampleController::SetSpectralBand(EThermalBandPreset NewBand)
 	ThermalCam->bThermalActive = true;
 	SensorPreset->BandPreset = NewBand;
 	SensorPreset->ApplyBandPresetDefaults();
+	if (NewBand == EThermalBandPreset::SWIR)
+	{
+		const bool bSunUp = (54.0f * FMath::Sin((CurrentSolarHour - 6.0f) / 12.0f * PI)) > 0.5f;
+		if (bSunUp)
+		{
+			SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
+		}
+		else
+		{
+			SensorPreset->DisplayAgcMode = EThermalAgcMode::ManualWindow;
+			SensorPreset->DisplayMinTempC = 150.0f;
+			SensorPreset->DisplayMaxTempC = 380.0f;
+		}
+	}
+	else
+	{
+		SensorPreset->DisplayAgcMode = bUseFixedWindow
+			? EThermalAgcMode::ManualWindow
+			: EThermalAgcMode::AutoPercentile;
+		if (bUseFixedWindow)
+		{
+			SensorPreset->DisplayMinTempC = 0.0f;
+			SensorPreset->DisplayMaxTempC = 62.0f;
+		}
+	}
 	SensorPreset->SanitizeParameters();
 	RequestCenterApparentTemp();
 }
@@ -370,8 +395,16 @@ void AThermalFluxSampleController::ToggleFixedTemperatureWindow()
 		: EThermalAgcMode::AutoPercentile;
 	if (bUseFixedWindow)
 	{
-		SensorPreset->DisplayMinTempC = 0.0f;
-		SensorPreset->DisplayMaxTempC = 62.0f;
+		if (SensorPreset->BandPreset == EThermalBandPreset::SWIR)
+		{
+			SensorPreset->DisplayMinTempC = 150.0f;
+			SensorPreset->DisplayMaxTempC = 380.0f;
+		}
+		else
+		{
+			SensorPreset->DisplayMinTempC = 0.0f;
+			SensorPreset->DisplayMaxTempC = 62.0f;
+		}
 	}
 	SensorPreset->SanitizeParameters();
 }
@@ -425,6 +458,20 @@ void AThermalFluxSampleController::UpdateSunTransform()
 				: FVector(0.0, 0.0, -0.2);
 		}
 	}
+	if (SensorPreset && SensorPreset->BandPreset == EThermalBandPreset::SWIR)
+	{
+		if (RawElevDeg > 0.5f)
+		{
+			SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
+		}
+		else
+		{
+			SensorPreset->DisplayAgcMode = EThermalAgcMode::ManualWindow;
+			SensorPreset->DisplayMinTempC = 150.0f;
+			SensorPreset->DisplayMaxTempC = 380.0f;
+		}
+		SensorPreset->SanitizeParameters();
+	}
 }
 
 void AThermalFluxSampleController::SetDynamicTargetTemperatureK(float NewTempK)
@@ -461,7 +508,9 @@ FString AThermalFluxSampleController::GetStatusSummary() const
 	const TCHAR* BandStr = bThermalOverlayEnabled && SensorPreset ? BandLabel(SensorPreset->BandPreset) : TEXT("VIS (RGB Passthrough)");
 	const TCHAR* PalStr = SensorPreset ? PaletteLabel(SensorPreset->PaletteMode) : TEXT("N/A");
 	const FString AtmStr = AtmosphereLabels.IsValidIndex(CurrentAtmIndex) ? AtmosphereLabels[CurrentAtmIndex] : TEXT("None");
-	const FString AgcStr = bUseFixedWindow ? TEXT("ManualWindow (0-62 C)") : TEXT("AutoPercentile");
+	const FString AgcStr = (SensorPreset && SensorPreset->DisplayAgcMode == EThermalAgcMode::ManualWindow)
+		? FString::Printf(TEXT("ManualWindow (%.0f-%.0f C)"), SensorPreset->DisplayMinTempC, SensorPreset->DisplayMaxTempC)
+		: TEXT("AutoPercentile");
 	const FString ProbeStr = bHasValidProbe
 		? FString::Printf(TEXT("%.2f K (%.2f C)"), LatestApparentTempK, LatestApparentTempK - 273.15f)
 		: TEXT("Press [R]");
