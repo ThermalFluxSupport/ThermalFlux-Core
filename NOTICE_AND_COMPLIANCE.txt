@@ -10,7 +10,7 @@ ThermalFlux Core v2.9.0 - License Notice and Compliance Information
    This C++20 source code plugin includes a first-party precompiled Win64
    native runtime and precomputed numerical lookup archives authored by
    ThermalFlux (zero third-party copyleft/GPL source code linked):
-   - ThermalFluxPhysics.dll (SHA-256: 220ac28c78f0f61034cf780a4c399297a2e2e7f0fcb3a053a69ef78ef8ea3579)
+   - ThermalFluxPhysics.dll (SHA-256: bac0aa47588a52ae0fb11d75aaa529a2463aaf2efa576195a0979385a8e695be)
    - ThermalFluxPhysics.lib (SHA-256: 9dbb9149deb69567a5ac14bacd52728bda93eaeea5c737ae19e9d10ff82c153e)
    - Precomputed numerical archives: .tflut, .tfclim, .tfmat
    These components are licensed solely as part of ThermalFlux Core under
