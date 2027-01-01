@@ -352,17 +352,9 @@ void AThermalFluxSampleController::SetSpectralBand(EThermalBandPreset NewBand)
 	SensorPreset->ApplyBandPresetDefaults();
 	if (NewBand == EThermalBandPreset::SWIR)
 	{
-		const bool bSunUp = (54.0f * FMath::Sin((CurrentSolarHour - 6.0f) / 12.0f * PI)) > 0.5f;
-		if (bSunUp)
-		{
-			SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
-		}
-		else
-		{
-			SensorPreset->DisplayAgcMode = EThermalAgcMode::ManualWindow;
-			SensorPreset->DisplayMinTempC = 150.0f;
-			SensorPreset->DisplayMaxTempC = 380.0f;
-		}
+		// With OH Meinel nightglow + shortwave artificial lights modeled in ThermalRadiancePassCS,
+		// AutoPercentile keeps both sunlit Day and Night SWIR (cars, headlights, hot exhausts) clear.
+		SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
 	}
 	else
 	{
@@ -460,16 +452,7 @@ void AThermalFluxSampleController::UpdateSunTransform()
 	}
 	if (SensorPreset && SensorPreset->BandPreset == EThermalBandPreset::SWIR)
 	{
-		if (RawElevDeg > 0.5f)
-		{
-			SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
-		}
-		else
-		{
-			SensorPreset->DisplayAgcMode = EThermalAgcMode::ManualWindow;
-			SensorPreset->DisplayMinTempC = 150.0f;
-			SensorPreset->DisplayMaxTempC = 380.0f;
-		}
+		SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
 		SensorPreset->SanitizeParameters();
 	}
 }
