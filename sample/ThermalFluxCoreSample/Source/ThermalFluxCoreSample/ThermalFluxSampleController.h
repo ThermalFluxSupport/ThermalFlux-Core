@@ -119,5 +119,6 @@ private:
 	TArray<FString> AtmosphereLabels;
 	float LatestApparentTempK = 0.0f;
 	bool bHasValidProbe = false;
+	bool bUseSwirFixedWindow = false;
 	FString LastAutoMapSummary;
 };
