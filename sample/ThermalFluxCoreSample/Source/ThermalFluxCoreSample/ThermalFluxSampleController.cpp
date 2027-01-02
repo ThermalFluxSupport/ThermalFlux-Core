@@ -354,6 +354,7 @@ void AThermalFluxSampleController::SetSpectralBand(EThermalBandPreset NewBand)
 	{
 		// With OH Meinel nightglow + shortwave artificial lights modeled in ThermalRadiancePassCS,
 		// AutoPercentile keeps both sunlit Day and Night SWIR (cars, headlights, hot exhausts) clear.
+		bUseFixedWindow = false;
 		SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
 	}
 	else
@@ -405,9 +406,12 @@ void AThermalFluxSampleController::CycleAtmospherePreset()
 {
 	if (AtmospherePresets.Num() == 0) { return; }
 	CurrentAtmIndex = (CurrentAtmIndex + 1) % AtmospherePresets.Num();
-	if (UThermalWorldSubsystem* Sub = GetWorld()->GetSubsystem<UThermalWorldSubsystem>())
+	if (UWorld* World = GetWorld())
 	{
-		Sub->GlobalAtmosphere = AtmospherePresets[CurrentAtmIndex];
+		if (UThermalWorldSubsystem* Sub = World->GetSubsystem<UThermalWorldSubsystem>())
+		{
+			Sub->GlobalAtmosphere = AtmospherePresets[CurrentAtmIndex];
+		}
 	}
 	if (HeightFogActor && HeightFogActor->GetComponent())
 	{
@@ -421,6 +425,17 @@ void AThermalFluxSampleController::CycleAtmospherePreset()
 void AThermalFluxSampleController::SetSolarHourAndSun(float NewSolarHour)
 {
 	CurrentSolarHour = FMath::Fmod(FMath::Max(0.0f, NewSolarHour), 24.0f);
+	if (UWorld* World = GetWorld())
+	{
+		if (UThermalWorldSubsystem* Sub = World->GetSubsystem<UThermalWorldSubsystem>())
+		{
+			if (Sub->bUseClimatologyAutoEnvironment)
+			{
+				Sub->SolarHour = CurrentSolarHour;
+				Sub->ApplyClimatologyFromGeoCoords();
+			}
+		}
+	}
 	UpdateSunTransform();
 	RequestCenterApparentTemp();
 }
@@ -449,11 +464,6 @@ void AThermalFluxSampleController::UpdateSunTransform()
 				? -SunLight->GetActorForwardVector().GetSafeNormal()
 				: FVector(0.0, 0.0, -0.2);
 		}
-	}
-	if (SensorPreset && SensorPreset->BandPreset == EThermalBandPreset::SWIR)
-	{
-		SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
-		SensorPreset->SanitizeParameters();
 	}
 }
 
