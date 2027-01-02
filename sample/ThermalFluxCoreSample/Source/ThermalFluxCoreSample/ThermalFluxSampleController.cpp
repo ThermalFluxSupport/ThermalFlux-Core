@@ -353,9 +353,15 @@ void AThermalFluxSampleController::SetSpectralBand(EThermalBandPreset NewBand)
 	if (NewBand == EThermalBandPreset::SWIR)
 	{
 		// With OH Meinel nightglow + shortwave artificial lights modeled in ThermalRadiancePassCS,
-		// AutoPercentile keeps both sunlit Day and Night SWIR (cars, headlights, hot exhausts) clear.
-		bUseFixedWindow = false;
-		SensorPreset->DisplayAgcMode = EThermalAgcMode::AutoPercentile;
+		// SWIR defaults independently to AutoPercentile while preserving MWIR/LWIR's bUseFixedWindow.
+		SensorPreset->DisplayAgcMode = bUseSwirFixedWindow
+			? EThermalAgcMode::ManualWindow
+			: EThermalAgcMode::AutoPercentile;
+		if (bUseSwirFixedWindow)
+		{
+			SensorPreset->DisplayMinTempC = 150.0f;
+			SensorPreset->DisplayMaxTempC = 380.0f;
+		}
 	}
 	else
 	{
@@ -382,18 +388,25 @@ void AThermalFluxSampleController::CyclePaletteMode()
 void AThermalFluxSampleController::ToggleFixedTemperatureWindow()
 {
 	if (!SensorPreset) { return; }
-	bUseFixedWindow = !bUseFixedWindow;
-	SensorPreset->DisplayAgcMode = bUseFixedWindow
-		? EThermalAgcMode::ManualWindow
-		: EThermalAgcMode::AutoPercentile;
-	if (bUseFixedWindow)
+	if (SensorPreset->BandPreset == EThermalBandPreset::SWIR)
 	{
-		if (SensorPreset->BandPreset == EThermalBandPreset::SWIR)
+		bUseSwirFixedWindow = !bUseSwirFixedWindow;
+		SensorPreset->DisplayAgcMode = bUseSwirFixedWindow
+			? EThermalAgcMode::ManualWindow
+			: EThermalAgcMode::AutoPercentile;
+		if (bUseSwirFixedWindow)
 		{
 			SensorPreset->DisplayMinTempC = 150.0f;
 			SensorPreset->DisplayMaxTempC = 380.0f;
 		}
-		else
+	}
+	else
+	{
+		bUseFixedWindow = !bUseFixedWindow;
+		SensorPreset->DisplayAgcMode = bUseFixedWindow
+			? EThermalAgcMode::ManualWindow
+			: EThermalAgcMode::AutoPercentile;
+		if (bUseFixedWindow)
 		{
 			SensorPreset->DisplayMinTempC = 0.0f;
 			SensorPreset->DisplayMaxTempC = 62.0f;
